@@ -27,4 +27,20 @@ class TodayStreakLabelTest {
             streakProgressLabel(streak = 0, entryNumber = 46, hasMeals = false),
         )
     }
+
+    @Test
+    fun openNextEntryUsesCompactNavigation() {
+        assertEquals(
+            true,
+            usesCompactDayNavigation(streak = 45, entryNumber = 46, hasMeals = false),
+        )
+    }
+
+    @Test
+    fun completedEntryKeepsDescriptiveNavigation() {
+        assertEquals(
+            false,
+            usesCompactDayNavigation(streak = 46, entryNumber = 46, hasMeals = true),
+        )
+    }
 }

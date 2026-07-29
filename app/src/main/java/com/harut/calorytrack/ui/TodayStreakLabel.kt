@@ -12,3 +12,9 @@ internal fun streakProgressLabel(
         "$streak-DAY STREAK"
     }
 }
+
+internal fun usesCompactDayNavigation(
+    streak: Int,
+    entryNumber: Int,
+    hasMeals: Boolean,
+): Boolean = streak > 0 && !hasMeals && entryNumber == streak + 1

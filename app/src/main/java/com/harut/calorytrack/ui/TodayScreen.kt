@@ -74,10 +74,25 @@ fun TodayScreen(state: AppState) {
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.clickable { state.navigateDays(-1) }) {
-                Mono("← PREVIOUS DAY", color = c.fgDim, size = 11, weight = FontWeight.Bold)
+            val compactNavigation = usesCompactDayNavigation(
+                streak = state.streak,
+                entryNumber = day.entryNumber,
+                hasMeals = day.meals.isNotEmpty(),
+            )
+            Box(
+                Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .clickable { state.navigateDays(-1) },
+                contentAlignment = Alignment.CenterStart,
+            ) {
+                Mono(
+                    if (compactNavigation) "←" else "← PREVIOUS DAY",
+                    color = c.fgDim,
+                    size = if (compactNavigation) 16 else 11,
+                    weight = FontWeight.Bold,
+                )
             }
             val streakLabel = streakProgressLabel(
                 streak = state.streak,
@@ -90,8 +105,18 @@ fun TodayScreen(state: AppState) {
                 size = if (state.streak > 0) 10 else 9,
                 weight = if (state.streak > 0) FontWeight.Bold else FontWeight.Normal,
             )
-            Box(Modifier.clickable { state.navigateDays(1) }) {
-                Mono("NEXT DAY →", color = c.fgDim, size = 11, weight = FontWeight.Bold)
+            Box(
+                Modifier
+                    .sizeIn(minWidth = 48.dp, minHeight = 48.dp)
+                    .clickable { state.navigateDays(1) },
+                contentAlignment = Alignment.CenterEnd,
+            ) {
+                Mono(
+                    if (compactNavigation) "→" else "NEXT DAY →",
+                    color = c.fgDim,
+                    size = if (compactNavigation) 16 else 11,
+                    weight = FontWeight.Bold,
+                )
             }
         }
         HeroTotals(state)
