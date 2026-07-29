@@ -70,7 +70,6 @@ fun TodayScreen(state: AppState) {
             titleItalic = "$dayOfWeekFormatted,",
             title = "$monthFormatted ${day.date.dayOfMonth}",
             right = { StatusTag(day.status.displayName(), day.status) },
-            meta = "streak: ${state.streak} days",
         )
         Row(
             Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 6.dp),
@@ -80,13 +79,17 @@ fun TodayScreen(state: AppState) {
             Box(Modifier.clickable { state.navigateDays(-1) }) {
                 Mono("← PREVIOUS DAY", color = c.fgDim, size = 11, weight = FontWeight.Bold)
             }
-            if (state.streak > 0) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Mono("STREAK: ${state.streak}", color = c.accent, size = 11, weight = FontWeight.Bold)
-                }
-            } else {
-                Mono("— JOURNAL —", color = c.fgFaint, size = 9)
-            }
+            val streakLabel = streakProgressLabel(
+                streak = state.streak,
+                entryNumber = day.entryNumber,
+                hasMeals = day.meals.isNotEmpty(),
+            )
+            Mono(
+                streakLabel,
+                color = if (state.streak > 0) c.accent else c.fgFaint,
+                size = if (state.streak > 0) 10 else 9,
+                weight = if (state.streak > 0) FontWeight.Bold else FontWeight.Normal,
+            )
             Box(Modifier.clickable { state.navigateDays(1) }) {
                 Mono("NEXT DAY →", color = c.fgDim, size = 11, weight = FontWeight.Bold)
             }
